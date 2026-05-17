@@ -32,24 +32,14 @@ body:not(.shop-open) { cursor: none; }
 #game-wrap { position: fixed; inset: 0; display: flex; flex-direction: column; }
 #viewport-p1 { position: relative; width: 100%; height: 100%; transition: height .3s; overflow: hidden; }
 #viewport-p2 { position: relative; width: 100%; height: 0; overflow: hidden; transition: height .3s; }
-#viewport-p3 { position: relative; width: 100%; height: 0; overflow: hidden; transition: height .3s; }
 body.splitscreen #viewport-p1 { height: 50%; }
 body.splitscreen #viewport-p2 { height: 50%; }
-body.splitscreen3 #viewport-p1 { height: 33.33%; }
-body.splitscreen3 #viewport-p2 { height: 33.33%; }
-body.splitscreen3 #viewport-p3 { height: 33.34%; }
-#c1, #c2, #c3 { display: block; width: 100%; height: 100%; }
+#c1, #c2 { display: block; width: 100%; height: 100%; }
  
 #split-divider { position: fixed; top: 50%; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, #fc0 15%, #fc0 85%, transparent); z-index: 40; display: none; transform: translateY(-50%); pointer-events: none; }
-#split-divider-a, #split-divider-b { position: fixed; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, #fc0 15%, #fc0 85%, transparent); z-index: 40; display: none; pointer-events: none; }
-#split-divider-a { top: 33.33%; }
-#split-divider-b { top: 66.66%; }
 body.splitscreen #split-divider { display: block; }
-body.splitscreen3 #split-divider { display: none; }
-body.splitscreen3 #split-divider-a, body.splitscreen3 #split-divider-b { display: block; }
 .split-label { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); font-size: 10px; color: #fc0; background: rgba(0,0,0,.7); padding: 2px 10px; letter-spacing: 2px; z-index: 25; display: none; border: 1px solid rgba(255,200,0,.3); }
 body.splitscreen .split-label { display: block; }
-body.splitscreen3 .split-label { display: block; }
 
 /* UI del Jugador (Crosshair, Flash, HUD) */
 .xhair { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); pointer-events: none; z-index: 20; width: 0; height: 0; }
@@ -333,7 +323,7 @@ body.is-mobile .m-close-shop { display: block; }
       <div class="hlbl">CRÉDITOS</div>
       <div class="cr-num"><svg class="hud-icon cr" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="bold" font-family="Courier New" fill="currentColor">$</text></svg><span id="cr1">1000</span></div>
     </div>
-    <div class="p-slots" id="pslots1"><div class="slot on" id="sl1a">🔪 1 · CUCHILLO</div><div class="slot" id="sl1b">🔫 2 · —</div><div class="slot" id="sl1c">💥 3 · —</div><div class="slot" id="sl1d">⚡ 4 · FLASH</div><div class="slot" id="sl1e">💨 5 · HUMO</div><div class="slot" id="sl1f">🧨 6 · MINA</div><div class="slot" id="sl1g">🗡 7 · CUCHI.ARR.</div><div class="slot" id="sl1h">☣ 8 · GAS</div><div class="slot" id="sl1i">🪤 9 · TRAMPA</div></div>
+    <div class="p-slots" id="pslots1"><div class="slot on" id="sl1a">🔪 1 · CUCHILLO</div><div class="slot" id="sl1b">🔫 2 · —</div><div class="slot" id="sl1c">💥 3 · —</div><div class="slot" id="sl1d">🎒 4 · —</div><div class="slot" id="sl1e">🎒 5 · —</div></div>
     <div class="reload-ind" id="ri1">RECARGANDO...</div><div class="killfeed" id="kf1"></div><div class="interact-prompt" id="int1"></div><div class="hit-ind" id="hi1">✖</div><div class="dmg-vig" id="dv1"></div>
     <div class="round-banner"><div class="rb-main" id="rbm1"></div><div class="rb-sub" id="rbs1"></div><div class="rb-hint" id="rbh1"></div></div>
     <div class="round-tracker"><div class="rt-round" id="rtr1">RONDA 1</div><div class="rt-kills" id="rtk1"></div></div><div class="gp-ind" id="gpi1"></div>
@@ -387,54 +377,12 @@ body.is-mobile .m-close-shop { display: block; }
       </div>
     </div>
     <div class="cr-hud"><div class="hlbl">CRÉDITOS</div><div class="cr-num"><svg class="hud-icon cr" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="bold" font-family="Courier New" fill="currentColor">$</text></svg><span id="cr2">1000</span></div></div>
-    <div class="p-slots"><div class="slot on" id="sl2a">🔪 1 · CUCHILLO</div><div class="slot" id="sl2b">🔫 2 · —</div><div class="slot" id="sl2c">💥 3 · —</div><div class="slot" id="sl2d">⚡ 4 · FLASH</div><div class="slot" id="sl2e">💨 5 · HUMO</div><div class="slot" id="sl2f">🧨 6 · MINA</div><div class="slot" id="sl2g">🗡 7 · CUCHI.ARR.</div><div class="slot" id="sl2h">☣ 8 · GAS</div><div class="slot" id="sl2i">🪤 9 · TRAMPA</div></div>
+    <div class="p-slots"><div class="slot on" id="sl2a">🔪 1 · CUCHILLO</div><div class="slot" id="sl2b">🔫 2 · —</div><div class="slot" id="sl2c">💥 3 · —</div><div class="slot" id="sl2d">🎒 4 · —</div><div class="slot" id="sl2e">🎒 5 · —</div></div>
     <div class="reload-ind" id="ri2">RECARGANDO...</div><div class="killfeed" id="kf2"></div><div class="interact-prompt" id="int2"></div><div class="hit-ind" id="hi2">✖</div><div class="dmg-vig" id="dv2"></div>
     <div class="round-banner"><div class="rb-main" id="rbm2"></div><div class="rb-sub" id="rbs2"></div><div class="rb-hint" id="rbh2"></div></div>
     <div class="round-tracker"><div class="rt-round" id="rtr2">RONDA 1</div><div class="rt-kills" id="rtk2"></div></div><div class="gp-ind connected" id="gpi2">🎮 Sin mando</div>
     <div class="shop-overlay" id="shop2"><div class="spanel"><h2 id="stitle2">ARMERÍA J2 — D-Pad / LS · A comprar · B/Y cerrar</h2><div class="shop-credits-bar"><span class="shop-credits-label">CRÉDITOS DISPONIBLES</span><span class="shop-credits-val" id="scr2">0</span></div><div class="shop-body"><div class="ss"><h3>ARMAS</h3><div class="si-grid" id="sw2"></div></div><div class="ss"><h3>EQUIPAMIENTO &amp; CONSUMIBLES</h3><div class="si-grid" id="sa2"></div></div></div></div></div>
   </div>
- 
-  <div id="split-divider-a"></div>
- 
-  <!-- VIEWPORT JUGADOR 3 (Teclado mitad derecha + Flechas) -->
-  <div id="viewport-p3">
-    <canvas id="c3"></canvas>
-    <div class="split-label">J3 — TECLADO (mitad derecha)</div>
-    <div class="xhair" id="xh3"></div>
-    <div class="scope-overlay" id="scope3"><div class="scope-lines"></div><div class="scope-dot"></div></div>
-    <div class="flash-effect" id="flash3"></div>
-    <div class="invincible-ind" id="inv3">ESCUDO: ACTIVO</div>
-    <div class="energy-ind" id="nrg3">ENERGÍA: 2.0x SPRINT</div>
-    <div class="radar" id="radar3"><div class="radar-fow" id="rfow3"></div><div class="radar-self"></div><div id="rblips3"></div></div>
-    <div class="p-hud">
-      <div class="hud-l">
-        <div class="hud-row">
-          <svg class="hud-icon hp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>
-          <div style="display:flex;flex-direction:column;"><div class="hlbl">SALUD</div><div class="hp-num" id="hp3">100</div></div>
-        </div>
-        <div class="hp-bar"><div class="hp-fill" id="hpf3" style="width:100%"></div></div>
-        <div class="hud-row" style="margin-top:4px">
-          <svg class="hud-icon arm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3z"/></svg>
-          <div style="display:flex;flex-direction:column;"><div class="hlbl">CHALECO</div><div class="arm-num" id="arm3">—</div></div>
-        </div>
-        <div class="arm-bar"><div class="arm-fill" id="armf3" style="width:0%"></div></div>
-      </div>
-      <div class="hud-r">
-        <div class="wep-name"><svg class="hud-icon wep" viewBox="0 0 24 24" fill="currentColor"><path d="M3 12h12l3-3 3 1-1 3-2 1h-3l-3 3v2H6v-2H3z"/></svg><span id="wname3">CUCHILLO</span></div>
-        <div class="ammo-big" id="ammo3">∞</div>
-        <div class="ammo-small" id="ammosm3"></div>
-        <div class="ammo-pips" id="pips3"></div>
-      </div>
-    </div>
-    <div class="cr-hud"><div class="hlbl">CRÉDITOS</div><div class="cr-num"><svg class="hud-icon cr" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="bold" font-family="Courier New" fill="currentColor">$</text></svg><span id="cr3">1000</span></div></div>
-    <div class="p-slots"><div class="slot on" id="sl3a">🔪 1 · CUCHILLO</div><div class="slot" id="sl3b">🔫 2 · —</div><div class="slot" id="sl3c">💥 3 · —</div><div class="slot" id="sl3d">⚡ 4 · FLASH</div><div class="slot" id="sl3e">💨 5 · HUMO</div><div class="slot" id="sl3f">🧨 6 · MINA</div><div class="slot" id="sl3g">🗡 7 · CUCHI.ARR.</div><div class="slot" id="sl3h">☣ 8 · GAS</div><div class="slot" id="sl3i">9 · TRAMPA</div></div>
-    <div class="reload-ind" id="ri3">RECARGANDO...</div><div class="killfeed" id="kf3"></div><div class="interact-prompt" id="int3"></div><div class="hit-ind" id="hi3">✖</div><div class="dmg-vig" id="dv3"></div>
-    <div class="round-banner"><div class="rb-main" id="rbm3"></div><div class="rb-sub" id="rbs3"></div><div class="rb-hint" id="rbh3"></div></div>
-    <div class="round-tracker"><div class="rt-round" id="rtr3">RONDA 1</div><div class="rt-kills" id="rtk3"></div></div>
-    <div class="shop-overlay" id="shop3"><div class="spanel"><h2 id="stitle3">ARMERÍA J3 — Flechas · Enter comprar · ; cerrar</h2><div class="shop-credits-bar"><span class="shop-credits-label">CRÉDITOS DISPONIBLES</span><span class="shop-credits-val" id="scr3">0</span></div><div class="shop-body"><div class="ss"><h3>ARMAS</h3><div class="si-grid" id="sw3"></div></div><div class="ss"><h3>EQUIPAMIENTO &amp; CONSUMIBLES</h3><div class="si-grid" id="sa3"></div></div></div></div></div>
-  </div>
- 
-  <div id="split-divider-b"></div>
 
   <!-- Controles Mobile -->
   <div id="mobile-controls">
@@ -454,7 +402,8 @@ body.is-mobile .m-close-shop { display: block; }
           <button class="m-wep-btn" id="mw-1">🔪 1</button>
           <button class="m-wep-btn" id="mw-2">🔫 2</button>
           <button class="m-wep-btn" id="mw-3">💥 3</button>
-          <button class="m-wep-btn" id="mw-4">💨 4</button>
+          <button class="m-wep-btn" id="mw-4">🎒 4</button>
+          <button class="m-wep-btn" id="mw-5">🎒 5</button>
       </div>
   </div>
 </div>
@@ -468,9 +417,9 @@ body.is-mobile .m-close-shop { display: block; }
       <button class="menu-btn" id="btn-local">Jugar Solo / SplitScreen (Bots)</button>
       <button class="menu-btn" id="settingsbtn" style="margin-top: 20px;">AJUSTES Y SENSIBILIDAD</button>
       <p style="color: #aaa; font-size: 11px; margin-top: 20px; max-width: 400px; text-align: center;">
-          <strong style="color:#fc0">P + Espacio</strong> · pantalla dividida (J2 con mando) · <strong style="color:#fc0">Espacio×2 + P</strong> · 3 jugadores (J1 izq + J2 mando + J3 der)<br>
+          <strong style="color:#fc0">P + Espacio</strong> · pantalla dividida (J2 con mando)<br>
+          <strong style="color:#fc0">1</strong> cuchillo · <strong style="color:#fc0">2</strong> arma 1 · <strong style="color:#fc0">3</strong> bazooka · <strong style="color:#fc0">4 / 5</strong> objetos varios<br>
           <strong style="color:#fc0">Q / F</strong> o rueda del ratón · cambiar de arma · Mando: <strong style="color:#fc0">L1 / R1</strong><br>
-          <strong style="color:#fc0">J3 (3-split):</strong> Flechas mover · ; saltar · . disparar · / apuntar · L recargar · I/J/K/L cámara<br>
           En móviles, usa los controles en pantalla.
       </p>
   </div>
@@ -560,47 +509,7 @@ const PH = 1.7, PR = 0.28, ER = 0.35, MAX_ROUNDS = 10;
 let locked = false;
 let gameActive = false;
 let splitActive = false;
-// Modo de pantalla dividida: 0 = ninguno, 2 = J1+J2 (mando), 3 = J1+J2+J3 (teclado dividido)
-let splitMode = 0;
-let BIND_P1 = { up: 'KeyW', down: 'KeyS', left: 'KeyA', right: 'KeyD', jump: 'Space', sprint: 'ShiftLeft', crouch: 'ControlLeft', reload: 'KeyR', w1: 'Digit1', w2: 'Digit2', w3: 'Digit3', w4: 'Digit4', w5: 'Digit5', w6: 'Digit6', w7: 'Digit7', w8: 'Digit8', w9: 'Digit9', wepPrev: 'KeyQ', wepNext: 'KeyF', shop: 'KeyB', shoot: 'Mouse0', aim: 'Mouse2', interact: 'KeyE', score: 'Tab', placeMine: 'KeyG' };
- 
-// J3 (teclado mitad derecha + flechas) — sólo se usa en split de 3.
-// Movimiento con flechas, cámara con IJKL, acciones con teclas del lado derecho del teclado.
-// Sin ratón. Slots 5-9 numéricos para que NO choquen con los slots 1-4 de J1.
-let BIND_P3 = {
-    up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight',
-    camUp: 'KeyI', camDown: 'KeyK', camLeft: 'KeyJ', camRight: 'KeyL',
-    jump: 'Semicolon',          // ;
-    sprint: 'ShiftRight',
-    crouch: 'Comma',            // ,
-    reload: 'KeyP',
-    shoot: 'Period',            // .
-    aim: 'Slash',               // /
-    interact: 'Quote',          // '
-    shop: 'KeyO',               // O (toggle)
-    wepPrev: 'KeyU',
-    wepNext: 'BracketRight',    // ]
-    placeMine: 'BracketLeft',   // [
-    // Slots: usamos teclas que NO chocan con BIND_P1 (que usa Digit1..Digit9)
-    w1: 'KeyH',                 // slot 1 (cuchillo)
-    w2: 'KeyN',                 // slot 2 (arma 1)
-    w3: 'KeyM',                 // slot 3 (bazooka)
-    w4: 'Backslash',            // slot 4 (flash)  — \
-    w5: 'Equal',                // slot 5 (humo)   — =
-    w6: 'Minus',                // slot 6 (mina)   — -
-    w7: 'Backquote',            // slot 7 (cuchi.arr.)  — `
-    w8: 'KeyY',                 // slot 8 (gas)
-    w9: 'Backspace',            // slot 9 (trampa)
-};
-// Conjunto de codes "ocupados" por J3 para evitar conflictos con J1 cuando hay 3-split
-const _P3_RESERVED_CODES = new Set();
-function _refreshP3Reserved() {
-    _P3_RESERVED_CODES.clear();
-    for (const k in BIND_P3) {
-        const v = BIND_P3[k]; if (typeof v === 'string') _P3_RESERVED_CODES.add(v);
-    }
-}
-_refreshP3Reserved();
+let BIND_P1 = { up: 'KeyW', down: 'KeyS', left: 'KeyA', right: 'KeyD', jump: 'Space', sprint: 'ShiftLeft', crouch: 'ControlLeft', reload: 'KeyR', w1: 'Digit1', w2: 'Digit2', w3: 'Digit3', w4: 'Digit4', w5: 'Digit5', wepPrev: 'KeyQ', wepNext: 'KeyF', shop: 'KeyB', shoot: 'Mouse0', aim: 'Mouse2', interact: 'KeyE', score: 'Tab', placeMine: 'KeyG' };
  
 // Bindings de mando (índices estándar Xbox/PS) — preconfigurados, reasignables
 // Botones: A=0, B=1, X=2, Y=3, LB=4, RB=5, LT=6, RT=7, Back=8, Start=9, LS=10, RS=11, Up=12, Down=13, Left=14, Right=15
@@ -668,8 +577,8 @@ const WDATA = {
   smg:       { name: 'SUBFUSIL', type: 'ranged', dmgChest: 30, dmgHead: 80, dmgLegs: 20, firerate: 90, range: 48, ammoKey: 'smg', auto: true, spread: .012 },
   shotgun:   { name: 'ESCOPETA', type: 'ranged', dmgChest: 20, dmgHead: 40, dmgLegs: 10, firerate: 850, range: 16, ammoKey: 'shotgun', auto: false, spread: .06, pellets: 5, ammoPerShot: 5 },
   rifle:     { name: 'FUSIL',    type: 'ranged', dmgChest: 40, dmgHead: 100, dmgLegs: 25, firerate: 130, range: 80, ammoKey: 'rifle', auto: true, spread: .004 },
-  sniper:    { name: 'SNIPER',   type: 'ranged', dmgChest: 150, dmgHead: 300, dmgLegs: 80, firerate: 1500, range: 200, ammoKey: 'sniper', auto: false, spread: .0001 },
-  bazooka:   { name: 'BAZOOKA',  type: 'rocket', firerate: 1800, range: 120, ammoKey: 'bazooka', auto: false, splashDmg: 180, splashRadius: 5.5, rocketSpeed: 42 },
+  sniper:    { name: 'SNIPER',   type: 'ranged', dmgChest: 150, dmgHead: 300, dmgLegs: 80, firerate: 1650, range: 200, ammoKey: 'sniper', auto: false, spread: .0001 },
+  bazooka:   { name: 'BAZOOKA',  type: 'rocket', firerate: 2160, range: 120, ammoKey: 'bazooka', auto: false, splashDmg: 180, splashRadius: 5.5, rocketSpeed: 42 },
   flashbang: { name: 'FLASHBANG', type: 'throwable', id: 'flashbang' },
   smoke:     { name: 'HUMO', type: 'throwable', id: 'smoke' },
   gas:       { name: 'GAS TOX.', type: 'throwable', id: 'gas' },
@@ -724,8 +633,6 @@ const r1 = new THREE.WebGLRenderer({ canvas: document.getElementById('c1'), anti
 r1.setPixelRatio(prLimited); r1.shadowMap.enabled = !isMobile; r1.shadowMap.type = THREE.PCFSoftShadowMap; r1.autoClear = false; 
 const r2 = new THREE.WebGLRenderer({ canvas: document.getElementById('c2'), antialias: false, powerPreference: 'high-performance', stencil: false }); 
 r2.setPixelRatio(prLimited); r2.shadowMap.enabled = !isMobile; r2.shadowMap.type = THREE.PCFSoftShadowMap; r2.autoClear = false; 
-const r3 = new THREE.WebGLRenderer({ canvas: document.getElementById('c3'), antialias: false, powerPreference: 'high-performance', stencil: false });
-r3.setPixelRatio(prLimited); r3.shadowMap.enabled = !isMobile; r3.shadowMap.type = THREE.PCFSoftShadowMap; r3.autoClear = false;
  
 // Limitar el filtrado anisotrópico al mínimo (1) para evitar el "filtrado anisotrópico intenso" no deseado.
 // En three.js 0.128 esto se aplica a cada textura individualmente, pero algunos drivers usan un anisotropy alto por defecto.
@@ -735,7 +642,7 @@ THREE.TextureLoader.prototype.load = function(url, onLoad, onProgress, onError) 
     return _origTexLoad.call(this, url, function(tex){ tex.anisotropy = 1; if (onLoad) onLoad(tex); }, onProgress, onError);
 };
 
-let composer1 = null, composer2 = null, composer3 = null;
+let composer1 = null, composer2 = null;
 
 // --- GAME LOGIC & HELPERS ---
 let mapMeshes = [], medkits = [], droppedWeapons = [], SPAWNS = [{x: 0, y: 20, z: 0}], mapBounds = null, killZ = -50;
@@ -830,7 +737,8 @@ function hasLineOfSight(x1, y1, z1, x2, y2, z2) {
     const dist = dir.length(); dir.normalize(); physRc.far = dist; physRc.set(start, dir);
     if (physRc.intersectObjects(mapMeshes, false).length > 0) return false; 
     for (let s of activeSmokes) {
-        let oc = new THREE.Vector3(start.x - s.x, start.y - (s.y + 1.5), start.z - s.z); let b = oc.dot(dir); let c = oc.dot(oc) - 16.0; let disc = b * b - c;
+        // Radio del humo aumentado un 20% (r=4 -> r=4.8). r² = 23.04
+        let oc = new THREE.Vector3(start.x - s.x, start.y - (s.y + 1.5), start.z - s.z); let b = oc.dot(dir); let c = oc.dot(oc) - 23.04; let disc = b * b - c;
         if (disc > 0) { let t = -b - Math.sqrt(disc); if (t > 0 && t < dist) return false; }
     }
     return true;
@@ -954,7 +862,12 @@ function detonateExplosion(pos, splashDmg, splashRadius, attacker) {
         const dist = Math.sqrt(dx*dx + dy*dy + dz*dz);
         if (dist <= splashRadius) {
             const fall = 1 - (dist / splashRadius);
-            const dmg = Math.round(splashDmg * fall);
+            let dmg = Math.round(splashDmg * fall);
+            // Auto-daño cercano: si el atacante eres tú mismo y estás muy cerca del impacto,
+            // recibes un 50% adicional. "Muy cerca" = dentro del 40% del radio de explosión.
+            if (attacker && attacker === p && dist < splashRadius * 0.4) {
+                dmg = Math.round(dmg * 1.5);
+            }
             if (dmg > 0) dmgPlayer(p, dmg, (attacker && attacker !== p) ? attacker : null);
         }
     });
@@ -1058,22 +971,11 @@ function updateGasGrenades(dt) {
         g.vy -= 15.0 * dt;
         const fy = getFloorY(g.mesh.position.x, g.mesh.position.y, g.mesh.position.z);
         if (g.mesh.position.y <= fy + 0.1) {
-            g.mesh.position.y = fy + 0.1;
-            // Primer contacto: arma el fusible a 1.0s
-            if (!g.grounded) { g.grounded = true; g.timer = 1.0; }
-            // Rebote y fricción muy reducidos
-            g.vy *= -0.18; g.vx *= 0.25; g.vz *= 0.25;
-            if (Math.abs(g.vx) < 0.15 && Math.abs(g.vz) < 0.15 && Math.abs(g.vy) < 0.5) {
-                g.vx = 0; g.vz = 0; g.vy = 0;
-            }
-        }
-        // El fusible sólo decrementa una vez tocado el suelo
-        if (g.grounded) g.timer -= dt;
-        if (g.grounded && g.timer <= 0) {
-            // Detona: crea nube tóxica de 15s
+            // Al impactar el suelo, detona INMEDIATAMENTE creando la nube tóxica.
+            const px = g.mesh.position.x, py = fy + 0.1, pz = g.mesh.position.z;
             activeGasClouds.push({
-                x: g.mesh.position.x, y: g.mesh.position.y, z: g.mesh.position.z,
-                timer: 15.0, dmgTick: 0, owner: g.owner
+                x: px, y: py, z: pz,
+                timer: 10.0, dmgTick: 0, owner: g.owner
             });
             if (audioReady) { try { audioSys.mechSynth.triggerAttackRelease('16n'); } catch(e){} }
             scene.remove(g.mesh);
@@ -1082,33 +984,60 @@ function updateGasGrenades(dt) {
     }
 }
  
+// Material de humo verde tóxico denso (más opaco que el smokeMat genérico)
+const toxicSmokeMat = new THREE.SpriteMaterial({
+    map: createSoftTex('rgba(120,210,80,0.95)'),
+    transparent: true, depthWrite: false
+});
+function spawnToxicSmoke(pos, count, lifeTime) {
+    if (isMobile) count = Math.ceil(count / 2);
+    if (splitActive) count = Math.ceil(count / 2);
+    const cap = isMobile ? 80 : (splitActive ? 150 : 250);
+    if (particles.length > cap) return;
+    for (let i = 0; i < count; i++) {
+        const mat = toxicSmokeMat.clone();
+        const p = new THREE.Sprite(mat); p._isCloneMat = true;
+        p.position.copy(pos);
+        const speed = 1.5;
+        const vx = (Math.random() - 0.5) * speed;
+        const vy = (Math.random() - 0.5) * speed * 0.4 + speed * 0.15;
+        const vz = (Math.random() - 0.5) * speed;
+        p.scale.set(2.0, 2.0, 2.0);
+        scene.add(p);
+        particles.push({ mesh: p, vx, vy, vz, life: lifeTime, maxLife: lifeTime, type: 'smoke' });
+    }
+}
+ 
 function updateGasClouds(dt) {
     const GAS_RADIUS = 4.0;
-    const GAS_TICK_INTERVAL = 0.5; // cada 0.5s
-    const GAS_DMG_PER_TICK = 8;    // 16 dps
+    const GAS_TICK_INTERVAL = 1.0;   // 1s
+    const GAS_DMG_PER_TICK = 25;     // 25 dps
     for (let i = activeGasClouds.length - 1; i >= 0; i--) {
         const c = activeGasClouds[i];
         c.timer -= dt;
         c.dmgTick -= dt;
-        // VFX visual: emisión continua de partículas verdes
-        if (Math.random() < 0.6) {
+        // VFX visual: humo verde denso (mismo color que el gas)
+        if (Math.random() < 0.85) {
             const sp = new THREE.Vector3(
-                c.x + (Math.random() - 0.5) * 5.5,
-                c.y + Math.random() * 3.0,
-                c.z + (Math.random() - 0.5) * 5.5
+                c.x + (Math.random() - 0.5) * GAS_RADIUS * 1.6,
+                c.y + Math.random() * 3.2,
+                c.z + (Math.random() - 0.5) * GAS_RADIUS * 1.6
             );
-            spawnParticles(sp, 0x66dd44, 1, 0.6, 2.5);
+            spawnToxicSmoke(sp, 1, 3.5);
         }
         // Daño periódico
         if (c.dmgTick <= 0) {
             c.dmgTick = GAS_TICK_INTERVAL;
-            // Daño a jugadores
+            // Daño a jugadores y aplicación de residuo (-5 hp/s durante 5s al salir)
             activePlayers().forEach(p => {
                 if (!p || p.dead) return;
                 const dx = p.cam.position.x - c.x, dz = p.cam.position.z - c.z;
                 const dy = (p.cam.position.y - 0.8) - c.y;
                 if (dx*dx + dy*dy + dz*dz <= GAS_RADIUS * GAS_RADIUS) {
                     dmgPlayer(p, GAS_DMG_PER_TICK, (c.owner && c.owner !== p) ? c.owner : null);
+                    // Cargamos siempre el residuo a 5s mientras estés dentro: al salir continuará durante 5s.
+                    p.gasResidue = 5.0;
+                    p._gasResidueOwner = (c.owner && c.owner !== p) ? c.owner : null;
                 }
             });
             // Daño a enemigos
@@ -1130,6 +1059,23 @@ function updateGasClouds(dt) {
         }
         if (c.timer <= 0) activeGasClouds.splice(i, 1);
     }
+}
+ 
+// Aplica el residuo de gas a los jugadores: -5 hp por segundo durante 5s tras salir de la nube.
+// Usamos un acumulador por jugador para descontar exactamente cada segundo entero.
+function updateGasResidues(dt) {
+    activePlayers().forEach(p => {
+        if (!p || p.dead) return;
+        if ((p.gasResidue || 0) <= 0) return;
+        p._gasTickAcc = (p._gasTickAcc || 0) + dt;
+        // Aplica daño cada 1s exacto mientras quede residuo.
+        while (p._gasTickAcc >= 1.0 && p.gasResidue > 0) {
+            p._gasTickAcc -= 1.0;
+            dmgPlayer(p, 5, p._gasResidueOwner || null);
+            p.gasResidue -= 1.0;
+        }
+        if (p.gasResidue <= 0) { p.gasResidue = 0; p._gasTickAcc = 0; }
+    });
 }
  
 // --- MINAS ---
@@ -1456,8 +1402,8 @@ function updateVFX(dt) {
       let s = activeSmokes[i]; s.timer -= dt;
       if (s.timer <= 0) { activeSmokes.splice(i, 1); } 
       else {
-          // Reducimos frecuencia/cantidad de partículas de humo (era 0.8 prob × 6 part. cada frame)
-          if (Math.random() < 0.25) spawnParticles(new THREE.Vector3(s.x + (Math.random() - 0.5) * 6.0, s.y + Math.random() * 4.5, s.z + (Math.random() - 0.5) * 6.0), 'smoke', 2, 0.2, 4.5);
+          // Radio visual del humo aumentado +20% (de 6.0 a 7.2 en X/Z, y 4.5 a 5.4 en Y).
+          if (Math.random() < 0.25) spawnParticles(new THREE.Vector3(s.x + (Math.random() - 0.5) * 7.2, s.y + Math.random() * 5.4, s.z + (Math.random() - 0.5) * 7.2), 'smoke', 2, 0.2, 4.5);
       }
   }
 }
@@ -1504,29 +1450,28 @@ function makeP(idx, sx, sz, yaw) {
   const cam = new THREE.PerspectiveCamera(75, 1, .1, 1000); cam.position.set(sx, PH, sz); cam.rotation.order = 'YXZ'; cam.rotation.y = yaw; scene.add(cam);
   const colors = [0x2266ff, 0xff2222, 0x22ff66];
   const model = createPlayerModel(colors[idx] || 0x888888); scene.add(model);
-  const renderer = idx === 0 ? r1 : (idx === 1 ? r2 : r3);
+  const renderer = idx === 0 ? r1 : r2;
   
   let composer = null;
   // EffectComposer eliminado: el bloom estaba desactivado y consumía un render-target extra por frame.
   // Renderizamos directo a la pantalla (composer === null) en todos los dispositivos.
   
-  if (idx === 0) composer1 = composer; else if (idx === 1) composer2 = composer; else composer3 = composer;
+  if (idx === 0) composer1 = composer; else composer2 = composer;
  
   // === Layers para splitscreen ===
-  // Layer (idx+1) = modelo del jugador (no visible para sí mismo, sí para los otros)
-  // Cada cámara mantiene layer 0 (default) + las layers de los modelos AJENOS.
+  // Layer (idx+1) = modelo del jugador (no visible para sí mismo, sí para el otro)
+  // Cada cámara mantiene layer 0 (default) + la layer del modelo AJENO.
   model.traverse(c => c.layers.set(idx + 1));
-  // P1.cam: ve layer 0 + 2 (P2) + 3 (P3 modelo). P2: 0 + 1 + 3. P3: 0 + 1 + 2.
-  // Nota: las layers 1/2/3 están ocupadas por modelos. Los halos de hipervisión usan 4/5/6 (P1/P2/P3) y 7 (bots).
-  for (let m = 1; m <= 3; m++) { if (m !== idx + 1) cam.layers.enable(m); }
-  // Halo de hipervisión propio en layer 4/5/6 según jugador (no visible a sí mismo).
-  // - Halo P1 -> layer 3, Halo P2 -> layer 4, Halo bots/remotos -> layer 5
+  // P1.cam: ve layer 0 + 2 (P2). P2: 0 + 1.
+  for (let m = 1; m <= 2; m++) { if (m !== idx + 1) cam.layers.enable(m); }
+  // Halo de hipervisión propio en layer 4/5 según jugador (no visible a sí mismo).
+  // - Halo P1 -> layer 4, Halo P2 -> layer 5, Halo bots/remotos -> layer 7
   // La cámara con hipervisión activa habilita las layers AJENAS (no la propia).
 
   // Halo de hipervisión: pilar luminoso visible a través de paredes (depthTest off).
   // Está siempre en escena pero sólo en una layer especial; sólo se renderiza si la cámara la habilita.
-  // Layers: P1 modelo=1, P2 modelo=2, P3 modelo=3. Halos en 4 (P1), 5 (P2), 6 (P3), bots=7.
-  const haloColors = [0x00aaff, 0xff4444, 0x44ff77];
+  // Layers: P1 modelo=1, P2 modelo=2. Halos en 4 (P1), 5 (P2), bots=7.
+  const haloColors = [0x00aaff, 0xff4444];
   const haloMat = new THREE.MeshBasicMaterial({ color: haloColors[idx] || 0xffffff, transparent: true, opacity: 0.55, depthTest: false });
   const halo = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 1.9, 10), haloMat);
   halo.layers.set(4 + idx); // 4, 5, 6
@@ -1534,15 +1479,14 @@ function makeP(idx, sx, sz, yaw) {
   scene.add(halo);
 
   const p = {
-    idx, hp: 100, maxHp: 100, armor: 0, maxArmor: 0, credits: 1000, weapons: ['knife', null, null], throwables: { flashbang: 0, smoke: 0, mine: 0, tknife: 0, gas: 0, beartrap: 0 }, slot: 0, ammo: { pistol: 12, smg: 20, shotgun: 15, rifle: 30, sniper: 5, bazooka: 3 }, reloading: false, reloadLeft: 0, lastShot: 0, stats: { kills: 0, deaths: 0, shots: 0, hits: 0, headshots: 0 },
-    yaw, pitch: 0, dead: false, shopOpen: false, cam, model, halo, vmCam: null, vmGroup: null, vmCurrent: null, vy: 0, floorY: 0, isCrouching: false, isAiming: false, recoilPitch: 0, recoilYaw: 0, lastStepTime: 0, spawnProtect: 0.0, hasEnergy: false, hasKangaroo: false, hyperVision: 0, trapStun: 0
+    idx, hp: 100, maxHp: 100, armor: 0, maxArmor: 0, credits: 1000, weapons: ['knife', null, null], itemSlots: [null, null], slot: 0, ammo: { pistol: 12, smg: 20, shotgun: 15, rifle: 30, sniper: 5, bazooka: 3 }, reloading: false, reloadLeft: 0, lastShot: 0, stats: { kills: 0, deaths: 0, shots: 0, hits: 0, headshots: 0 },
+    yaw, pitch: 0, dead: false, shopOpen: false, cam, model, halo, vmCam: null, vmGroup: null, vmCurrent: null, vy: 0, floorY: 0, isCrouching: false, isAiming: false, recoilPitch: 0, recoilYaw: 0, lastStepTime: 0, spawnProtect: 0.0, hasEnergy: false, hasKangaroo: false, hyperVision: 0, trapStun: 0, gasResidue: 0
   };
   setupPlayerVM(p); setVM(p, 'knife'); return p;
 }
 
 const P1 = makeP(0, SPAWNS[0].x, SPAWNS[0].z, Math.PI * .15); 
 const P2 = makeP(1, SPAWNS[0].x, SPAWNS[0].z, Math.PI);
-const P3 = makeP(2, SPAWNS[0].x, SPAWNS[0].z, -Math.PI * .5);
 let enemies = [], round = 1, enemiesTotal = 0, enemiesKilled = 0, spawnQueue = 0, spawnTimer = 0, roundActive = false, gameOver = false;
 // Cola de respawn de bots: cuando un bot muere, se añade un timer y reaparece tras X segundos.
 // Esto NO afecta al avance de rondas (que se basa en enemiesKilled vs enemiesTotal).
@@ -1828,14 +1772,28 @@ function respawnPlayer(p) {
     kfeed(p, '🟢 Respawn Seguro. Inmune 3s.');
 }
 
+// Mapeo de id de item -> definición usada cuando está equipado en un slot de objetos varios.
+// Cada item devuelve un objeto similar a WDATA con type para que tryShoot lo maneje.
+const ITEM_DEFS = {
+    flashbang: { name: 'FLASH', type: 'throwable', id: 'flashbang' },
+    smoke:     { name: 'HUMO', type: 'throwable', id: 'smoke' },
+    mine:      { name: 'MINA', type: 'mine', id: 'mine' },
+    tknife:    { name: 'CUCHI.ARR.', type: 'tknife', id: 'tknife', firerate: 600, range: 35 },
+    gas:       { name: 'GAS TOX.', type: 'throwable', id: 'gas' },
+    beartrap:  { name: 'TRAMPA', type: 'beartrap', id: 'beartrap' }
+};
+// Iconos para cada id de objeto en HUD/slots
+const ITEM_ICONS = { flashbang: '⚡', smoke: '💨', mine: '🧨', tknife: '🗡', gas: '☣', beartrap: '🪤' };
+ 
 function curW(p) { 
     if (p.slot === 0 || p.slot === 1 || p.slot === 2) { const id = p.weapons[p.slot]; return id ? { ...WDATA[id], id } : null; } 
-    else if (p.slot === 3) { return p.throwables.flashbang > 0 ? { ...WDATA['flashbang'] } : null; } 
-    else if (p.slot === 4) { return p.throwables.smoke > 0 ? { ...WDATA['smoke'] } : null; }
-    else if (p.slot === 5) { return p.throwables.mine > 0 ? { name: 'MINA', type: 'mine', id: 'mine' } : null; }
-    else if (p.slot === 6) { return (p.throwables.tknife || 0) > 0 ? { name: 'CUCHI.ARR.', type: 'tknife', id: 'tknife', firerate: 600, range: 35 } : null; }
-    else if (p.slot === 7) { return (p.throwables.gas || 0) > 0 ? { ...WDATA['gas'] } : null; }
-    else if (p.slot === 8) { return (p.throwables.beartrap || 0) > 0 ? { name: 'TRAMPA', type: 'beartrap', id: 'beartrap' } : null; }
+    // Slots 3 y 4: objetos varios. Cada uno guarda { id, count } o null.
+    if (p.slot === 3 || p.slot === 4) {
+        const it = p.itemSlots[p.slot - 3];
+        if (!it || it.count <= 0) return null;
+        const def = ITEM_DEFS[it.id];
+        return def ? { ...def } : null;
+    }
     return null;
 }
  
@@ -1844,12 +1802,8 @@ function getAvailableSlots(p) {
     const slots = [0]; // cuchillo siempre
     if (p.weapons[1]) slots.push(1);
     if (p.weapons[2]) slots.push(2);
-    if ((p.throwables.flashbang || 0) > 0) slots.push(3);
-    if ((p.throwables.smoke || 0) > 0) slots.push(4);
-    if ((p.throwables.mine || 0) > 0) slots.push(5);
-    if ((p.throwables.tknife || 0) > 0) slots.push(6);
-    if ((p.throwables.gas || 0) > 0) slots.push(7);
-    if ((p.throwables.beartrap || 0) > 0) slots.push(8);
+    if (p.itemSlots[0] && p.itemSlots[0].count > 0) slots.push(3);
+    if (p.itemSlots[1] && p.itemSlots[1].count > 0) slots.push(4);
     return slots;
 }
  
@@ -1868,42 +1822,36 @@ function tryShoot(p) {
   const now = performance.now(); 
   
   if (w.type === 'throwable') {
-      if (now - p.lastShot < 1000) return; p.lastShot = now; p.throwables[w.id]--; 
+      if (now - p.lastShot < 1000) return; p.lastShot = now;
       if (w.id === 'gas') {
           spawnGasGrenade(p.cam.position, p.cam.quaternion, p);
       } else {
           spawnThrowable(p.cam.position, p.cam.quaternion, w.id, p); 
       }
-      // Tras lanzar, vuelve al arma primaria si la tiene
-      switchWep(p, p.weapons[1] ? 1 : 0); return;
+      consumeActiveItem(p);
+      return;
   }
   if (w.type === 'beartrap') {
       if (now - p.lastShot < 800) return; p.lastShot = now;
-      if ((p.throwables.beartrap || 0) <= 0) return;
       placeBearTrap(p);
-      p.throwables.beartrap--;
-      if ((p.throwables.beartrap || 0) <= 0) switchWep(p, p.weapons[1] ? 1 : 0);
+      consumeActiveItem(p);
       return;
   }
   if (w.type === 'mine') {
       if (now - p.lastShot < 800) return; p.lastShot = now;
-      if (p.throwables.mine <= 0) return;
       placeMine(p);
-      p.throwables.mine--;
-      if (p.throwables.mine <= 0) switchWep(p, p.weapons[1] ? 1 : 0);
+      consumeActiveItem(p);
       return;
   }
   if (w.type === 'tknife') {
       if (now - p.lastShot < (w.firerate || 600)) return; p.lastShot = now;
-      if ((p.throwables.tknife || 0) <= 0) return;
       p.stats.shots++;
       const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(p.cam.quaternion);
       const startPos = p.cam.position.clone().add(forward.clone().multiplyScalar(0.5));
       spawnThrownKnife(startPos, forward, p);
-      p.throwables.tknife--;
       playGunSound('knife');
       const xh = document.getElementById('xh' + (p.idx + 1)); xh.classList.add('firing'); setTimeout(() => xh.classList.remove('firing'), 120);
-      if ((p.throwables.tknife || 0) <= 0) switchWep(p, p.weapons[1] ? 1 : 0);
+      consumeActiveItem(p);
       return;
   }
   if (w.type === 'rocket') {
@@ -1935,7 +1883,10 @@ function tryShoot(p) {
   const recoilMult = p.isAiming ? (w.id==='sniper'? 0.05 : 0.15) : (p.isCrouching ? 0.25 : 0.45);
   p.recoilPitch += (Math.random() * 0.01 + 0.005) * recoilMult; p.recoilYaw += (Math.random() - 0.5) * 0.015 * recoilMult;
   p.pitch += p.recoilPitch; p.yaw += p.recoilYaw;
-  const spread = (w.spread || .01) * recoilMult;
+  // Mientras saltas (no estás tocando suelo) los disparos son un 20% más imprecisos
+  const inAir = Math.abs(p.vy) > 0.001 || (p.cam.position.y - (p.floorY + (p.isCrouching ? PH * 0.6 : PH))) > 0.05;
+  const jumpMul = inAir ? 1.2 : 1.0;
+  const spread = (w.spread || .01) * recoilMult * jumpMul;
   for (let i = 0; i < (w.pellets || 1); i++) { doRay(p, w, spread); }
 }
 
@@ -2029,10 +1980,17 @@ function meleeHit(p, w) {
 
 function startReload(p) { const w = curW(p); if (!w || w.type === 'melee' || w.type === 'throwable' || p.reloading) return; if (p.ammo[w.ammoKey] >= MAX_AMMO[w.ammoKey]) return; p.reloading = true; p.reloadLeft = RELOAD_MS[w.ammoKey] || 1500; document.getElementById('ri' + (p.idx + 1)).style.display = 'block'; playReloadSound(p.reloadLeft); }
 function switchWep(p, s) { 
-    if (s === 1 && !p.weapons[1]) return; if (s === 2 && !p.weapons[2]) return; if (s === 3 && p.throwables.flashbang <= 0) return; if (s === 4 && p.throwables.smoke <= 0) return; if (s === 5 && p.throwables.mine <= 0) return; if (s === 6 && (p.throwables.tknife || 0) <= 0) return; if (s === 7 && (p.throwables.gas || 0) <= 0) return; if (s === 8 && (p.throwables.beartrap || 0) <= 0) return;
+    if (s === 1 && !p.weapons[1]) return;
+    if (s === 2 && !p.weapons[2]) return;
+    if (s === 3 && (!p.itemSlots[0] || p.itemSlots[0].count <= 0)) return;
+    if (s === 4 && (!p.itemSlots[1] || p.itemSlots[1].count <= 0)) return;
     if (p.slot === s) return; p.slot = s; 
     if (p.reloading) { p.reloading = false; document.getElementById('ri' + (p.idx + 1)).style.display = 'none'; } 
-    let idParaVM = 'knife'; if (s === 0) idParaVM = 'knife'; if (s === 1) idParaVM = p.weapons[1]; if (s === 2) idParaVM = p.weapons[2]; if (s >= 3) idParaVM = 'knife';
+    let idParaVM = 'knife';
+    if (s === 0) idParaVM = 'knife';
+    else if (s === 1) idParaVM = p.weapons[1];
+    else if (s === 2) idParaVM = p.weapons[2];
+    else idParaVM = 'knife';
     setVM(p, idParaVM); if (s >= 3) { p.vmGroup.visible = false; } else { p.vmGroup.visible = true; }
 }
 
@@ -2078,7 +2036,7 @@ function separateEnemies() {
   }
 }
 
-function syncUI() { locked = !!document.pointerLockElement; if(!isMobile) document.getElementById('plock').classList.toggle('gone', gameActive || locked || P1.shopOpen || P2.shopOpen || P3.shopOpen); }
+function syncUI() { locked = !!document.pointerLockElement; if(!isMobile) document.getElementById('plock').classList.toggle('gone', gameActive || locked || P1.shopOpen || P2.shopOpen); }
 document.addEventListener('pointerlockchange', syncUI);
 
 function openShop(p) { p.shopOpen = true; p.shopCursor = 0; if (p.idx === 1) { _p2ShopStickX = 0; _p2ShopStickY = 0; } if (p.idx === 0) { if (document.pointerLockElement) { document.exitPointerLock(); } document.body.classList.add('shop-open'); } buildShop(p); document.getElementById('shop' + (p.idx + 1)).classList.add('open'); syncUI(); }
@@ -2172,11 +2130,17 @@ function buildShop(p) {
     else if (item.type === 'consumable' && item.id === 'energy') owned = !!p.hasEnergy;
     else if (item.type === 'armor') owned = (p.maxArmor >= (item.bonus || 0) && p.armor >= (item.bonus || 0));
     else if (item.type === 'hypervision') owned = (p.hyperVision || 0) > 0;
-    const poor = p.credits < item.price;
+    // Items que ocupan slot de objetos varios: "owned" no aplica (son apilables y consumibles).
+    // En su lugar, marcamos como `poor` si no hay slot disponible para alojarlos.
+    const itemSlotKinds = ['grenade', 'gas', 'beartrap', 'mine', 'tknife'];
+    let noSlot = false;
+    if (itemSlotKinds.includes(item.type) && !canAddItem(p, item.id)) noSlot = true;
+    const poor = (p.credits < item.price) || noSlot;
     if (owned) { div.classList.add('owned'); } else if (poor) { div.classList.add('poor'); }
     const icon = SHOP_ICONS[item.id] || '•';
     let badge = '';
     if (owned) badge = '<span class="si-badge owned">✓ TIENES</span>';
+    else if (noSlot) badge = '<span class="si-badge poor">SIN SLOT</span>';
     else if (poor) badge = '<span class="si-badge poor">FALTAN</span>';
     div.innerHTML = `
         <div class="si-header"><span class="si-icon">${icon}</span><span class="si-name">${item.name}</span></div>
@@ -2192,7 +2156,56 @@ function buildShop(p) {
   if (p.shopOpen) highlightShopItem(p);
 }
 
+// Cuenta cuántas unidades del item id tiene equipadas el jugador (sumadas en sus 2 slots).
+function countItem(p, id) {
+    let c = 0;
+    for (const it of p.itemSlots) if (it && it.id === id) c += it.count || 0;
+    return c;
+}
+// Devuelve true si el jugador tiene cualquier slot de objetos varios libre o ya con ese id (puede stackear).
+function canAddItem(p, id) {
+    for (const it of p.itemSlots) if (!it || it.count <= 0 || it.id === id) return true;
+    return false;
+}
+// Añade `count` unidades del item id en un slot disponible (apila si ya existe el id).
+// Devuelve true si lo logró, false si no había hueco.
+function addItem(p, id, count) {
+    // Primero intenta apilar
+    for (const it of p.itemSlots) {
+        if (it && it.count > 0 && it.id === id) { it.count += count; return true; }
+    }
+    // Luego busca slot vacío
+    for (let i = 0; i < p.itemSlots.length; i++) {
+        if (!p.itemSlots[i] || p.itemSlots[i].count <= 0) {
+            p.itemSlots[i] = { id, count };
+            return true;
+        }
+    }
+    return false;
+}
+// Reduce en 1 la munición del item activo (slot 3 o 4). Si llega a 0, vacía el slot.
+function consumeActiveItem(p) {
+    if (p.slot !== 3 && p.slot !== 4) return;
+    const it = p.itemSlots[p.slot - 3];
+    if (!it) return;
+    it.count = Math.max(0, (it.count || 0) - 1);
+    if (it.count <= 0) {
+        p.itemSlots[p.slot - 3] = null;
+        // Vuelve al arma primaria si la tiene, si no al cuchillo
+        switchWep(p, p.weapons[1] ? 1 : 0);
+    }
+}
+ 
 function buyItem(p, item) { 
+    // Items que ocupan slot de objetos varios (granadas, gas, trampa, mina, cuchi.arr.)
+    const itemSlotKinds = ['grenade', 'gas', 'beartrap', 'mine', 'tknife'];
+    if (itemSlotKinds.includes(item.type)) {
+        // Verifica que pueda alojarse en alguno de los 2 slots disponibles
+        if (!canAddItem(p, item.id)) {
+            kfeed(p, '⚠ Slots de objetos varios llenos');
+            return;
+        }
+    }
     if (p.credits < item.price) return; p.credits -= item.price; 
     if (item.type === 'weapon') { 
         const slotIdx = (item.slot != null) ? item.slot : 1; // bazooka -> slot 2, resto -> slot 1
@@ -2205,11 +2218,11 @@ function buyItem(p, item) {
         if (item.id === 'armor100') { p.maxHp = 125; p.hp = Math.min(p.hp + 25, p.maxHp); kfeed(p, `🛡 Chaleco Pesado equipado (+vida)`); }
         else { kfeed(p, `🛡 Chaleco equipado`); }
     } 
-    else if (item.type === 'grenade') { p.throwables[item.id]++; kfeed(p, `💣 ${item.name} en inventario`); } 
-    else if (item.type === 'gas') { p.throwables.gas = (p.throwables.gas || 0) + 1; kfeed(p, `☣ Gas tóxico en inventario`); }
-    else if (item.type === 'beartrap') { p.throwables.beartrap = (p.throwables.beartrap || 0) + 1; kfeed(p, `🪤 Trampa de oso en inventario`); }
-    else if (item.type === 'mine') { p.throwables.mine = (p.throwables.mine || 0) + 1; kfeed(p, `💣 Mina en inventario`); }
-    else if (item.type === 'tknife') { p.throwables.tknife = (p.throwables.tknife || 0) + 3; kfeed(p, `🗡 Cuchillos arrojadizos +3`); }
+    else if (item.type === 'grenade')  { addItem(p, item.id, 1); kfeed(p, `💣 ${item.name} en inventario`); } 
+    else if (item.type === 'gas')      { addItem(p, 'gas', 1); kfeed(p, `☣ Gas tóxico en inventario`); }
+    else if (item.type === 'beartrap') { addItem(p, 'beartrap', 1); kfeed(p, `🪤 Trampa de oso en inventario`); }
+    else if (item.type === 'mine')     { addItem(p, 'mine', 1); kfeed(p, `💣 Mina en inventario`); }
+    else if (item.type === 'tknife')   { addItem(p, 'tknife', 3); kfeed(p, `🗡 Cuchillos arrojadizos +3`); }
     else if (item.type === 'hypervision') { p.hyperVision = 120.0; kfeed(p, `👁 Hipervisión activa: 2 minutos`); }
     else if (item.type === 'consumable') { p.hasEnergy = true; document.getElementById('nrg' + (p.idx+1)).style.opacity = 1; kfeed(p, `⚡ Energía Bebida: ¡Sprint Mejorado!`); }
     else if (item.type === 'jumpboost') { p.hasKangaroo = true; kfeed(p, `🦘 Canguro: salto x2.0`); }
@@ -2245,7 +2258,15 @@ function updateP(p, dt, mx, mz, dyaw, dpitch, isSprinting, jumpPulse) {
   fv.set(-Math.sin(p.yaw), 0, -Math.cos(p.yaw)); rv.set(Math.cos(p.yaw), 0, -Math.sin(p.yaw)); mv.set(0, 0, 0).addScaledVector(fv, mz).addScaledVector(rv, mx);
   const moving = mv.length() > .0001; if (moving) { mv.normalize(); }
   
-  let currentSprintMult = p.hasEnergy ? 2.0 : 1.5; let speedMult = p.isCrouching ? 0.5 : p.isAiming ? 0.7 : isSprinting ? currentSprintMult : 1.0; const spd = 4.5 * speedMult * dt;
+  let currentSprintMult = p.hasEnergy ? 2.0 : 1.5;
+  // Velocidad x1.5 mientras se porta cuchillo (slot 0) o cuchillos arrojadizos (item slot con id 'tknife')
+  let knifeSpeedMult = 1.0;
+  if (p.slot === 0) knifeSpeedMult = 1.5;
+  else if (p.slot === 3 || p.slot === 4) {
+      const it = p.itemSlots[p.slot - 3];
+      if (it && it.id === 'tknife') knifeSpeedMult = 1.5;
+  }
+  let speedMult = (p.isCrouching ? 0.5 : p.isAiming ? 0.7 : isSprinting ? currentSprintMult : 1.0) * knifeSpeedMult; const spd = 4.5 * speedMult * dt;
   p.cam.position.x += mv.x * spd; p.cam.position.z += mv.z * spd;
   
   const pHeight = p.isCrouching ? PH * 0.6 : PH;
@@ -2372,14 +2393,10 @@ if (isMobile) {
     
     btnEvts('mw-1', () => switchWep(P1,0)); btnEvts('mw-2', () => switchWep(P1,1));
     btnEvts('mw-3', () => switchWep(P1,2)); btnEvts('mw-4', () => switchWep(P1,3));
+    btnEvts('mw-5', () => switchWep(P1,4));
 }
 
 let keys = {}, mouseDown = false;
-// Detector de "Espacio×2 + P" para alternar split a 3 jugadores.
-// La idea: el usuario pulsa Espacio dos veces rápidamente y, mientras P sigue/queda
-// pulsado (o se pulsa justo después), conmutamos al modo 3-split.
-let _spaceTapTimes = []; // timestamps ms de las pulsaciones recientes de Espacio
-const _SPACE_DOUBLE_WINDOW_MS = 600;
  
 // Bloqueo de combinaciones del navegador que cerrarían/saldrían del juego
 // (Ctrl+W cierra la pestaña, Ctrl+Q sale, Ctrl+R recarga, Ctrl+Shift+W cierra ventana, etc.)
@@ -2401,32 +2418,10 @@ window.addEventListener('keydown', (e) => {
 }, true);
  
 document.addEventListener('keydown', e => {
-  // Detector global de la secuencia "Espacio×2 + P" — funciona incluso en 3-split
-  // (para poder volver al modo single con la misma combinación).
-  if (e.code === 'Space' || e.code === 'KeyP') {
-      const now = performance.now();
-      _spaceTapTimes = _spaceTapTimes.filter(t => now - t < _SPACE_DOUBLE_WINDOW_MS);
-      if (e.code === 'Space') _spaceTapTimes.push(now);
-      // Si tras esta pulsación tenemos 2 espacios y P está pulsado o se pulsó P, alterna 3-split
-      const pPressed = (e.code === 'KeyP') || keys['KeyP'] || (splitMode === 3 && keysP3['KeyP']);
-      if (_spaceTapTimes.length >= 2 && pPressed) {
-          e.preventDefault(); _spaceTapTimes = []; toggleSplit3(); return;
-      }
-  }
- 
-  // J3 (split 3): si la tecla pertenece a J3, NO la metemos en `keys` (evita
-  // que J1 también la procese). El handler del J3 la maneja en su propio listener.
-  if (splitMode === 3 && _P3_RESERVED_CODES.has(e.code)) {
-      keysP3[e.code] = true;
-      if (e.code.startsWith('Arrow')) e.preventDefault();
-      handleP3KeyDown(e);
-      return;
-  }
   keys[e.code] = true; if (e.code === BIND_P1.crouch) P1.isCrouching = true;
  
-  // Combinación clásica P + Espacio (toggle 2-split). Sólo si no estamos en 3-split,
-  // porque en 3-split P está reservado a J3 y el detector de arriba se encarga.
-  if (splitMode !== 3 && ((e.code === 'KeyP' && keys['Space']) || (e.code === 'Space' && keys['KeyP']))) {
+  // Combinación clásica P + Espacio (toggle 2-split)
+  if ((e.code === 'KeyP' && keys['Space']) || (e.code === 'Space' && keys['KeyP'])) {
       e.preventDefault(); toggleSplit(); return;
   }
   if (e.code === 'Escape' && P1.shopOpen) { closeShop(P1); return; }
@@ -2440,7 +2435,15 @@ document.addEventListener('keydown', e => {
   }
   
   if (P1.shopOpen) return;
-  if (e.code === BIND_P1.shop && !isMobile) openShop(P1); if (e.code === BIND_P1.w1) switchWep(P1, 0); if (e.code === BIND_P1.w2) switchWep(P1, 1); if (e.code === BIND_P1.w3) switchWep(P1, 2); if (e.code === BIND_P1.w4) switchWep(P1, 3); if (e.code === BIND_P1.w5) switchWep(P1, 4); if (e.code === BIND_P1.w6) switchWep(P1, 5); if (e.code === BIND_P1.w7) switchWep(P1, 6); if (e.code === BIND_P1.w8) switchWep(P1, 7); if (e.code === BIND_P1.w9) switchWep(P1, 8); if (e.code === BIND_P1.wepPrev) cycleWeapon(P1, -1); if (e.code === BIND_P1.wepNext) cycleWeapon(P1, +1); if (e.code === BIND_P1.reload) startReload(P1);
+  if (e.code === BIND_P1.shop && !isMobile) openShop(P1);
+  if (e.code === BIND_P1.w1) switchWep(P1, 0);
+  if (e.code === BIND_P1.w2) switchWep(P1, 1);
+  if (e.code === BIND_P1.w3) switchWep(P1, 2);
+  if (e.code === BIND_P1.w4) switchWep(P1, 3);
+  if (e.code === BIND_P1.w5) switchWep(P1, 4);
+  if (e.code === BIND_P1.wepPrev) cycleWeapon(P1, -1);
+  if (e.code === BIND_P1.wepNext) cycleWeapon(P1, +1);
+  if (e.code === BIND_P1.reload) startReload(P1);
 });
 document.addEventListener('keyup', e => { keys[e.code] = false; if (e.code === BIND_P1.crouch) P1.isCrouching = false; });
 document.addEventListener('mousemove', e => { if (!locked || P1.shopOpen || isMobile) return; const s = P1.isAiming ? 0.0009 : 0.0018; P1.yaw -= e.movementX * s; P1.pitch -= e.movementY * s; P1.pitch = Math.max(-Math.PI * .44, Math.min(Math.PI * .44, P1.pitch)); });
@@ -2470,8 +2473,7 @@ const KB_LABELS = [
     { key: 'placeMine', label: 'Colocar Mina' },
     { key: 'wepPrev', label: 'Arma Anterior' }, { key: 'wepNext', label: 'Arma Siguiente' },
     { key: 'w1', label: 'Slot 1 · Cuchillo' }, { key: 'w2', label: 'Slot 2 · Arma 1' }, { key: 'w3', label: 'Slot 3 · Bazooka' },
-    { key: 'w4', label: 'Slot 4 · Flash' }, { key: 'w5', label: 'Slot 5 · Humo' }, { key: 'w6', label: 'Slot 6 · Mina' },
-    { key: 'w7', label: 'Slot 7 · Cuchi.Arr.' }, { key: 'w8', label: 'Slot 8 · Gas' }, { key: 'w9', label: 'Slot 9 · Trampa' },
+    { key: 'w4', label: 'Slot 4 · Objeto A' }, { key: 'w5', label: 'Slot 5 · Objeto B' },
 ];
 const GP_LABELS = [
     { key: 'shoot', label: 'Disparar' }, { key: 'aim', label: 'Apuntar' },
@@ -2659,39 +2661,28 @@ requestAnimationFrame(pollBindCapture);
 
 function setSplitMode(mode) {
     if (isMobile) return;
-    splitMode = mode;
-    splitActive = (mode >= 2);
+    splitActive = (mode === 2);
     document.body.classList.toggle('splitscreen', mode === 2);
-    document.body.classList.toggle('splitscreen3', mode === 3);
     // Cuando hay split, bajamos el pixel ratio porque renderizamos varias cámaras.
-    const pr = (mode >= 2) ? Math.min(window.devicePixelRatio, 1.0) : prLimited;
-    r1.setPixelRatio(pr); r2.setPixelRatio(pr); r3.setPixelRatio(pr);
-    // Sombras dinámicas: las desactivamos en cualquier split para máxima fluidez.
+    const pr = (mode === 2) ? Math.min(window.devicePixelRatio, 1.0) : prLimited;
+    r1.setPixelRatio(pr); r2.setPixelRatio(pr);
+    // Sombras dinámicas: las desactivamos en split para máxima fluidez.
     const wantShadows = !isMobile && mode === 0;
     r1.shadowMap.enabled = wantShadows;
     r2.shadowMap.enabled = wantShadows;
-    r3.shadowMap.enabled = wantShadows;
     sun.castShadow = wantShadows;
     setTimeout(resizeAll, 330);
-    showToast(mode === 0 ? 'Pantalla completa' : (mode === 2 ? 'Split 2 (J1+mando J2)' : 'Split 3 (J1+J2 mando+J3 teclado)'), 'ok', 1800);
+    showToast(mode === 0 ? 'Pantalla completa' : 'Split 2 (J1+mando J2)', 'ok', 1800);
 }
 function toggleSplit() {
     if (isMobile) return;
-    // Modo 0 -> 2 -> 0 (alternancia legacy con P+Space simple)
-    setSplitMode(splitMode === 2 ? 0 : 2);
-}
-function toggleSplit3() {
-    if (isMobile) return;
-    // Activar/Desactivar específicamente el modo 3
-    setSplitMode(splitMode === 3 ? 0 : 3);
+    setSplitMode(splitActive ? 0 : 2);
 }
 function resizeAll() {
     const vp1 = document.getElementById('viewport-p1');
     const vp2 = document.getElementById('viewport-p2');
-    const vp3 = document.getElementById('viewport-p3');
     chkR(r1, P1.cam, vp1, P1.vmCam, composer1);
-    if (splitMode >= 2) { chkR(r2, P2.cam, vp2, P2.vmCam, composer2); }
-    if (splitMode >= 3) { chkR(r3, P3.cam, vp3, P3.vmCam, composer3); }
+    if (splitActive) { chkR(r2, P2.cam, vp2, P2.vmCam, composer2); }
 }
 window.addEventListener('resize', resizeAll); setTimeout(resizeAll, 120);
 // chkR ahora cachea el último tamaño leído para no provocar layout reflows cada frame.
@@ -2710,12 +2701,11 @@ function chkR(r, cam, vp, vmCam, composer) {
         if (composer) composer.setSize(w, h);
     }
 }
-function PLEach(fn) { fn(P1); if (splitMode >= 2) fn(P2); if (splitMode >= 3) fn(P3); }
+function PLEach(fn) { fn(P1); if (splitActive) fn(P2); }
 // Lista de jugadores activos (según el modo split). Útil para iterar daño a jugadores.
 function activePlayers() {
     const out = [P1];
-    if (splitMode >= 2) out.push(P2);
-    if (splitMode >= 3) out.push(P3);
+    if (splitActive) out.push(P2);
     return out;
 }
 
@@ -2738,10 +2728,11 @@ function updateHUD(p) {
           ammoDisp = p.ammo[w.ammoKey]; ammoSm = '/ ' + MAX_AMMO[w.ammoKey]; 
           pipsCur = p.ammo[w.ammoKey]; pipsMax = MAX_AMMO[w.ammoKey];
       }
-      else if (w.type === 'throwable') { ammoDisp = p.throwables[w.id]; }
-      else if (w.type === 'mine') { ammoDisp = p.throwables.mine; }
-      else if (w.type === 'beartrap') { ammoDisp = p.throwables.beartrap || 0; }
-      else if (w.type === 'tknife') { ammoDisp = p.throwables.tknife || 0; }
+      else if (p.slot === 3 || p.slot === 4) {
+          // Para objetos varios mostramos las unidades restantes en el slot activo
+          const it = p.itemSlots[p.slot - 3];
+          ammoDisp = it ? it.count : 0;
+      }
   }
   document.getElementById('ammo' + n).textContent = ammoDisp;
   document.getElementById('ammosm' + n).textContent = ammoSm;
@@ -2772,12 +2763,21 @@ function updateHUD(p) {
       const a = document.getElementById('sl' + n + 'a'); a.className = 'slot' + (p.slot === 0 ? ' on' : '');
       const b = document.getElementById('sl' + n + 'b'); b.className = 'slot' + (p.slot === 1 ? ' on' : '') + (p.weapons[1] ? '' : ' empty'); b.textContent = '🔫 2 · ' + (p.weapons[1] ? WDATA[p.weapons[1]].name : '—');
       const c = document.getElementById('sl' + n + 'c'); c.className = 'slot' + (p.slot === 2 ? ' on' : '') + (p.weapons[2] ? '' : ' empty'); c.textContent = '💥 3 · ' + (p.weapons[2] ? WDATA[p.weapons[2]].name : '—');
-      const d = document.getElementById('sl' + n + 'd'); d.className = 'slot' + (p.slot === 3 ? ' on' : '') + (p.throwables.flashbang > 0 ? '' : ' empty');
-      const e = document.getElementById('sl' + n + 'e'); e.className = 'slot' + (p.slot === 4 ? ' on' : '') + (p.throwables.smoke > 0 ? '' : ' empty');
-      const f = document.getElementById('sl' + n + 'f'); if (f) f.className = 'slot' + (p.slot === 5 ? ' on' : '') + (p.throwables.mine > 0 ? '' : ' empty');
-      const g = document.getElementById('sl' + n + 'g'); if (g) g.className = 'slot' + (p.slot === 6 ? ' on' : '') + ((p.throwables.tknife || 0) > 0 ? '' : ' empty');
-      const h = document.getElementById('sl' + n + 'h'); if (h) h.className = 'slot' + (p.slot === 7 ? ' on' : '') + ((p.throwables.gas || 0) > 0 ? '' : ' empty');
-      const ii = document.getElementById('sl' + n + 'i'); if (ii) ii.className = 'slot' + (p.slot === 8 ? ' on' : '') + ((p.throwables.beartrap || 0) > 0 ? '' : ' empty');
+      // Slots 4 y 5: objetos varios. Mostramos id + count si hay algo.
+      const d = document.getElementById('sl' + n + 'd'); 
+      if (d) {
+          const it0 = p.itemSlots[0];
+          const has0 = !!(it0 && it0.count > 0);
+          d.className = 'slot' + (p.slot === 3 ? ' on' : '') + (has0 ? '' : ' empty');
+          d.textContent = has0 ? `${ITEM_ICONS[it0.id] || '•'} 4 · ${ITEM_DEFS[it0.id].name} ×${it0.count}` : '🎒 4 · —';
+      }
+      const e = document.getElementById('sl' + n + 'e'); 
+      if (e) {
+          const it1 = p.itemSlots[1];
+          const has1 = !!(it1 && it1.count > 0);
+          e.className = 'slot' + (p.slot === 4 ? ' on' : '') + (has1 ? '' : ' empty');
+          e.textContent = has1 ? `${ITEM_ICONS[it1.id] || '•'} 5 · ${ITEM_DEFS[it1.id].name} ×${it1.count}` : '🎒 5 · —';
+      }
   }
 }
 
@@ -2842,8 +2842,8 @@ function resetMatchState() {
     activeMines.forEach(m => { try { scene.remove(m.mesh); } catch(e){} });
     activeMines = [];
     if (SPAWNS && SPAWNS.length > 0 && mapLoaded) spawnInitialChests(10);
-    // Estado de jugadores: siempre resetear los 3 (incluso si splitMode === 0)
-    [P1, P2, P3].forEach(p => {
+    // Estado de jugadores: siempre resetear los 2 (incluso si splitActive === false)
+    [P1, P2].forEach(p => {
         if (!p) return;
         p.hp = p.maxHp; p.armor = 0; p.maxArmor = 0;
         p.dead = false; p.shopOpen = false;
@@ -2851,10 +2851,8 @@ function resetMatchState() {
         p.hyperVision = 0;
         p.recoilPitch = 0; p.recoilYaw = 0;
         p.trapStun = 0;
-        if (p.throwables) {
-            p.throwables.flashbang = 0; p.throwables.smoke = 0; p.throwables.mine = 0;
-            p.throwables.tknife = 0; p.throwables.gas = 0; p.throwables.beartrap = 0;
-        }
+        p.gasResidue = 0; p._gasTickAcc = 0; p._gasResidueOwner = null;
+        if (p.itemSlots) { p.itemSlots[0] = null; p.itemSlots[1] = null; }
     });
 }
  
@@ -2933,7 +2931,7 @@ function checkReady() {
         }
         // Spawnear cofres iniciales en el mapa (10 lugares fijos: respawnean en su sitio)
         spawnInitialChests(10);
-        P1.dead = true; respawnPlayer(P1); P2.dead = true; respawnPlayer(P2); P3.dead = true; respawnPlayer(P3);
+        P1.dead = true; respawnPlayer(P1); P2.dead = true; respawnPlayer(P2);
     }
 }
 
@@ -3002,21 +3000,6 @@ function loop(ts) {
         }
         updateP(P2, dt, mx2, mz2, dyaw2, dpitch2, sprint2, jumpPulse2);
     }
- 
-    // ===== INPUT DEL J3 (teclado mitad derecha + flechas) =====
-    if (splitMode === 3 && !P3.shopOpen && !P3.dead) {
-        const kb3 = pollKeyboardP3();
-        let jumpPulse3 = false;
-        if (P3._kbJumpPulse) { jumpPulse3 = true; P3._kbJumpPulse = false; }
- 
-        // Disparo automático: si la tecla de disparo está mantenida y el arma es auto.
-        if (kb3.shoot) {
-            const wp3 = curW(P3);
-            if (wp3 && wp3.auto) tryShoot(P3);
-        }
-        P3.isAiming = !!kb3.aim;
-        updateP(P3, dt, kb3.mx, kb3.mz, kb3.dyaw, kb3.dpitch, kb3.sprint, jumpPulse3);
-    }
     
     if (roundActive && spawnQueue > 0) { spawnTimer += dt; if (spawnTimer >= Math.max(.7, 2.8 - round * .18)) { spawnTimer = 0; spawnE(); } }
     processBotRespawns();
@@ -3032,6 +3015,7 @@ function loop(ts) {
     updateBearTraps(dt);
     updateGasGrenades(dt);
     updateGasClouds(dt);
+    updateGasResidues(dt);
     updateThrownKnives(dt);
     updateKnifeTrails(dt);
     updateChests(dt);
@@ -3069,20 +3053,16 @@ function loop(ts) {
   // Visibilidad: ya no usamos visible=false; las layers se encargan de que cada
   // jugador NO se vea a sí mismo pero sí vea al otro. Si está muerto sí lo ocultamos.
   P1.model.visible = !P1.dead;
-  if (splitMode >= 2) P2.model.visible = !P2.dead;
-  if (splitMode >= 3) P3.model.visible = !P3.dead; else P3.model.visible = false;
+  if (splitActive) P2.model.visible = !P2.dead; else P2.model.visible = false;
   // Posicionar halos de hipervisión sobre la cabeza de cada jugador
   if (P1.halo) P1.halo.position.set(P1.cam.position.x, (P1.floorY || 0) + 1.0, P1.cam.position.z);
   if (P2.halo) P2.halo.position.set(P2.cam.position.x, (P2.floorY || 0) + 1.0, P2.cam.position.z);
-  if (P3.halo) P3.halo.position.set(P3.cam.position.x, (P3.floorY || 0) + 1.0, P3.cam.position.z);
   // Actualizar layers de cámara según hipervisión activa
-  // Halos: P1->4, P2->5, P3->6, Bots->7. Cada cámara con HV habilita las layers AJENAS.
-  if (P1.hyperVision > 0) { P1.cam.layers.enable(5); P1.cam.layers.enable(6); P1.cam.layers.enable(7); }
-  else { P1.cam.layers.disable(5); P1.cam.layers.disable(6); P1.cam.layers.disable(7); }
-  if (P2.hyperVision > 0) { P2.cam.layers.enable(4); P2.cam.layers.enable(6); P2.cam.layers.enable(7); }
-  else { P2.cam.layers.disable(4); P2.cam.layers.disable(6); P2.cam.layers.disable(7); }
-  if (P3.hyperVision > 0) { P3.cam.layers.enable(4); P3.cam.layers.enable(5); P3.cam.layers.enable(7); }
-  else { P3.cam.layers.disable(4); P3.cam.layers.disable(5); P3.cam.layers.disable(7); }
+  // Halos: P1->4, P2->5, Bots->7. Cada cámara con HV habilita las layers AJENAS.
+  if (P1.hyperVision > 0) { P1.cam.layers.enable(5); P1.cam.layers.enable(7); }
+  else { P1.cam.layers.disable(5); P1.cam.layers.disable(7); }
+  if (P2.hyperVision > 0) { P2.cam.layers.enable(4); P2.cam.layers.enable(7); }
+  else { P2.cam.layers.disable(4); P2.cam.layers.disable(7); }
   const vp1 = document.getElementById('viewport-p1'); chkR(r1, P1.cam, vp1, P1.vmCam, composer1); 
   
   if (composer1 && !isMobile) { composer1.render(); }
@@ -3102,15 +3082,6 @@ function loop(ts) {
     r2.clearDepth();
     r2.render(vmScene, P2.vmCam);
     if (_hudTick) { updateRadar(P2); updateHUD(P2); }
-  }
-  if (splitMode === 3) {
-    const vp3 = document.getElementById('viewport-p3');
-    chkR(r3, P3.cam, vp3, P3.vmCam, composer3);
-    if (composer3 && !isMobile) { composer3.render(); }
-    else { r3.clear(); r3.render(scene, P3.cam); }
-    r3.clearDepth();
-    r3.render(vmScene, P3.vmCam);
-    if (_hudTick) { updateRadar(P3); updateHUD(P3); }
   }
 }
 
@@ -3250,8 +3221,11 @@ function pollGamepadP1() {
     if (gpRising(gp, 'p1_w_prev', BIND_GP.wepPrev)) cycleWeapon(P1, -1);
     if (gpRising(gp, 'p1_w_next', BIND_GP.wepNext)) cycleWeapon(P1, +1);
     if (gpRising(gp, 'p1_mine', BIND_GP.placeMine)) {
-        // Acceso rápido a slot mina
-        if ((P1.throwables.mine || 0) > 0) { switchWep(P1, 5); tryShoot(P1); }
+        // Acceso rápido a mina: si hay un slot de objetos varios con mina, lo selecciona y dispara.
+        let mineSlot = -1;
+        if (P1.itemSlots[0] && P1.itemSlots[0].id === 'mine' && P1.itemSlots[0].count > 0) mineSlot = 3;
+        else if (P1.itemSlots[1] && P1.itemSlots[1].id === 'mine' && P1.itemSlots[1].count > 0) mineSlot = 4;
+        if (mineSlot >= 0) { switchWep(P1, mineSlot); tryShoot(P1); }
     }
     if (gpRising(gp, 'p1_interact', BIND_GP.interact)) {
         // Simular tecla de interacción durante un frame
@@ -3304,7 +3278,12 @@ function pollGamepadP2() {
     if (gpRising(gp, 'p2_shop', BIND_GP.shop)) { if (P2.shopOpen) closeShop(P2); else openShop(P2); }
     if (gpRising(gp, 'p2_w_prev', BIND_GP.wepPrev)) cycleWeapon(P2, -1);
     if (gpRising(gp, 'p2_w_next', BIND_GP.wepNext)) cycleWeapon(P2, +1);
-    if (gpRising(gp, 'p2_mine', BIND_GP.placeMine)) { if ((P2.throwables.mine || 0) > 0) { switchWep(P2, 5); tryShoot(P2); } }
+    if (gpRising(gp, 'p2_mine', BIND_GP.placeMine)) {
+        let mineSlot = -1;
+        if (P2.itemSlots[0] && P2.itemSlots[0].id === 'mine' && P2.itemSlots[0].count > 0) mineSlot = 3;
+        else if (P2.itemSlots[1] && P2.itemSlots[1].id === 'mine' && P2.itemSlots[1].count > 0) mineSlot = 4;
+        if (mineSlot >= 0) { switchWep(P2, mineSlot); tryShoot(P2); }
+    }
     // Interactuar (recoger arma): genera un pulso que updateP consumirá este frame.
     if (gpRising(gp, 'p2_interact', BIND_GP.interact)) { P2._gpInteractPulse = true; }
  
@@ -3369,89 +3348,6 @@ function handleP2ShopGamepad() {
     gpRising(gp, 'p2_w_prev',     BIND_GP.wepPrev);
     gpRising(gp, 'p2_w_next',     BIND_GP.wepNext);
     gpRising(gp, 'p2_mine',       BIND_GP.placeMine);
-}
- 
-// =====================================================
-// === J3 — TECLADO (mitad derecha + flechas) ===
-// Sólo activo cuando splitMode === 3. Movimiento con flechas, cámara con IJKL,
-// acciones con teclas del lado derecho del teclado. Sin ratón.
-// =====================================================
-const keysP3 = {};
-// Estados de borde para acciones-pulso (toggle/edge)
-const _p3Prev = {};
-function p3Pressed(code) { return !!keysP3[code]; }
-function p3Rising(key, code) {
-    const now = !!keysP3[code]; const prev = !!_p3Prev[key];
-    _p3Prev[key] = now; return now && !prev;
-}
- 
-// Procesa un keydown que pertenece a J3. Aquí gestionamos las acciones-pulso
-// (cambiar arma, recargar, slots, tienda, agacharse, colocar mina, interactuar).
-function handleP3KeyDown(e) {
-    if (!gameActive || splitMode !== 3) return;
-    const c = e.code;
-    if (P3.shopOpen) {
-        // Tienda abierta: navegación y compra
-        if (c === BIND_P3.shop) { closeShop(P3); return; }
-        if (c === BIND_P3.left)  { moveShopCursor(P3, -1, 0); return; }
-        if (c === BIND_P3.right) { moveShopCursor(P3,  1, 0); return; }
-        if (c === BIND_P3.up)    { moveShopCursor(P3,  0,-1); return; }
-        if (c === BIND_P3.down)  { moveShopCursor(P3,  0, 1); return; }
-        // Confirmar compra: usamos jump (;) o shoot (.) o reload (P)
-        if (c === BIND_P3.jump || c === BIND_P3.shoot || c === 'Enter') { buyShopCursor(P3); return; }
-        return;
-    }
-    if (c === BIND_P3.crouch) { P3.isCrouching = !P3.isCrouching; return; }
-    if (c === BIND_P3.shop)   { openShop(P3); return; }
-    if (c === BIND_P3.reload) { startReload(P3); return; }
-    if (c === BIND_P3.w1) switchWep(P3, 0);
-    if (c === BIND_P3.w2) switchWep(P3, 1);
-    if (c === BIND_P3.w3) switchWep(P3, 2);
-    if (c === BIND_P3.w4) switchWep(P3, 3);
-    if (c === BIND_P3.w5) switchWep(P3, 4);
-    if (c === BIND_P3.w6) switchWep(P3, 5);
-    if (c === BIND_P3.w7) switchWep(P3, 6);
-    if (c === BIND_P3.w8) switchWep(P3, 7);
-    if (c === BIND_P3.w9) switchWep(P3, 8);
-    if (c === BIND_P3.wepPrev) cycleWeapon(P3, -1);
-    if (c === BIND_P3.wepNext) cycleWeapon(P3, +1);
-    if (c === BIND_P3.placeMine) {
-        if ((P3.throwables.mine || 0) > 0) { switchWep(P3, 5); tryShoot(P3); }
-    }
-    // Salto: pulso (lo consume el loop)
-    if (c === BIND_P3.jump) P3._kbJumpPulse = true;
-    // Disparo: si el arma NO es automática, dispara una vez al pulsar.
-    if (c === BIND_P3.shoot) {
-        const wp = curW(P3);
-        if (wp && !wp.auto) tryShoot(P3);
-    }
-}
-// Listener específico para keyup de J3
-document.addEventListener('keyup', (e) => {
-    if (splitMode === 3 && _P3_RESERVED_CODES.has(e.code)) {
-        keysP3[e.code] = false;
-        if (e.code.startsWith('Arrow')) e.preventDefault();
-    }
-}, false);
-// Devuelve los inputs analógicos/holds de J3 (mover, mirar, sprint, shoot, aim).
-function pollKeyboardP3() {
-    if (splitMode !== 3) return { active:false, mx:0, mz:0, dyaw:0, dpitch:0, sprint:false, shoot:false, aim:false };
-    let mx = 0, mz = 0, dyaw = 0, dpitch = 0;
-    if (p3Pressed(BIND_P3.left))  mx -= 1;
-    if (p3Pressed(BIND_P3.right)) mx += 1;
-    if (p3Pressed(BIND_P3.up))    mz += 1;
-    if (p3Pressed(BIND_P3.down))  mz -= 1;
-    // Velocidad de cámara con teclas (rad por frame; el loop multiplicará por dt)
-    // Usamos GP_LOOK_X/Y como referencia para que la sensibilidad sea similar al mando.
-    const camStep = 0.04;  // rad por frame ~ rotación cómoda con teclado
-    if (p3Pressed(BIND_P3.camLeft))  dyaw -= camStep;
-    if (p3Pressed(BIND_P3.camRight)) dyaw += camStep;
-    if (p3Pressed(BIND_P3.camUp))    dpitch -= camStep;
-    if (p3Pressed(BIND_P3.camDown))  dpitch += camStep;
-    const sprint = p3Pressed(BIND_P3.sprint);
-    const shoot  = p3Pressed(BIND_P3.shoot);
-    const aim    = p3Pressed(BIND_P3.aim);
-    return { active:true, mx, mz, dyaw, dpitch, sprint, shoot, aim };
 }
 </script>
 </body>
